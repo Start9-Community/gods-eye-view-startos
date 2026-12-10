@@ -11,6 +11,8 @@
 
 [God's Eye View](https://github.com/bilawalsidhu/gods-eye-view) renders live public data — aircraft transponders, ship beacons, satellite orbits, earthquakes, wildfires, traffic and public webcams — on a photorealistic 3D globe in the browser. This package builds it from source, serves it behind a StartOS-managed login, and manages its API keys through actions.
 
+Report a vulnerability in this package privately, per [SECURITY.md](SECURITY.md); a flaw in God's Eye View itself goes to [upstream's policy](https://github.com/bilawalsidhu/gods-eye-view/blob/main/SECURITY.md).
+
 ---
 
 ## Table of Contents
