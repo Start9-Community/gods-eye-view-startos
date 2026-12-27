@@ -30,19 +30,23 @@ export const main = sdk.setupMain(async ({ effects }) => {
     })
     .const()
 
+  // The address the OS proxy connects from. Upstream accepts forwarded headers
+  // only from the peers listed in GEV_TRUSTED_PROXY_IPS.
+  const osIp = await sdk.getOsIp(effects)
+
   const sub = sdk.SubContainer.of(
     effects,
     { imageId: 'gods-eye-view' },
     sdk.Mounts.of()
       .mountVolume({
-        volumeId: 'main',
+        volume: sdk.volumes.main,
         subpath: '.env',
         mountpoint: `${appDir}/.env`,
         readonly: true,
         type: 'file',
       })
       .mountVolume({
-        volumeId: 'main',
+        volume: sdk.volumes.main,
         subpath: 'cache',
         mountpoint: cacheDir,
         readonly: false,
@@ -79,14 +83,11 @@ export const main = sdk.setupMain(async ({ effects }) => {
             PORT: String(uiPort),
             ...(allowedHosts ? { GEV_ALLOWED_HOSTS: allowedHosts } : {}),
             // Browsers reach this port through the OS's gated TLS proxy, which
-            // strips client-supplied X-Forwarded-* headers and adds its own.
-            // patches/ makes the cost-bearing endpoints' same-site gate trust
-            // those headers; without it every browser POST to /api/* that
-            // spends API credit is refused as "proxied". The proxy is not the
-            // only way in: the daemon binds every interface, so another
-            // service on the server can connect directly, skip the password
-            // gate, and send its own X-Forwarded-* headers.
-            GEV_TRUSTED_PROXY: '1',
+            // adds its own X-Forwarded-* headers. Without this upstream's
+            // same-site gate refuses the browser's calls to the endpoints that
+            // spend API credit as "proxied". List only the OS: every other
+            // service can reach this port directly and send its own headers.
+            GEV_TRUSTED_PROXY_IPS: osIp,
           },
         },
         ready: {
