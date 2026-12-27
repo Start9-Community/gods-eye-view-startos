@@ -11,7 +11,7 @@ export const dataFeedKeys = sdk.Action.withInput(
   async () => ({
     name: i18n('Data Feed Keys'),
     description: i18n(
-      'Optional keys that unlock extra data layers, all free to obtain. Flights, satellites, earthquakes, radio, bikeshare, public cameras and launches need no key at all.',
+      'Optional keys for extra data layers and higher request limits. Flights, satellites, earthquakes, radio, bikeshare, public cameras and launches need no key.',
     ),
     warning: i18n('Saving restarts the service.'),
     allowedStatuses: 'any',
@@ -33,7 +33,7 @@ export const dataFeedKeys = sdk.Action.withInput(
     AISSTREAM_API_KEY: Value.text({
       name: i18n('AISStream API Key'),
       description: i18n(
-        'Free from aisstream.io. Enables live vessel tracking.',
+        'AISStream no longer issues new keys. Existing keys work until the service shuts down on 31 December 2026 (UTC).',
       ),
       required: false,
       masked: true,
