@@ -20,7 +20,7 @@ Your server fetches from OpenSky, CelesTrak, USGS and about a dozen other provid
 Everything below is optional, and each item is its own action. Saving any of them restarts the service and rebuilds the page; allow about a minute.
 
 - **Map Tile Keys** — a free Cesium ion token adds photorealistic 3D buildings, world terrain and Bing aerial imagery. A Google Maps key adds Google's 3D tiles directly, Google place search and Google Street View; it is metered, so set a billing cap at Google. A free Mapillary token adds Mapillary photos to the Street Level layer, which already works without a key through Panoramax and KartaView.
-- **Data Feed Keys** — free keys for wildfires (NASA FIRMS), ship tracking (AISStream) and live traffic (TomTom), and OpenSky or Launch Library credentials for higher rate limits.
+- **Data Feed Keys** — keys for wildfires (NASA FIRMS) and live traffic (TomTom), and OpenSky or Launch Library credentials for higher rate limits. AISStream no longer issues new keys. Existing keys work until the service shuts down on 31 December 2026 (UTC).
 - **Voice & Spend Controls** — an OpenAI key for talking to the globe, a Gemini key if you prefer Gemini Live voice (choose it in the app's voice panel), plus request throttles on the metered services. Leave the limits empty for the defaults (OpenAI and Gemini 30 requests per minute, Google 120), or enter 0 to disable a throttle. These allowances are shared by visitors, not separate caps for each person. Typed chat has a separate request allowance. By default, its per-minute limit follows the OpenAI or Gemini value in this action; there is no separate setting for it here.
 
 ## Using God's Eye View

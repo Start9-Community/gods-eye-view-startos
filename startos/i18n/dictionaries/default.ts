@@ -37,12 +37,12 @@ const dict = {
 
   // actions/dataFeedKeys.ts
   'Data Feed Keys': 24,
-  'Optional keys that unlock extra data layers, all free to obtain. Flights, satellites, earthquakes, radio, bikeshare, public cameras and launches need no key at all.': 25,
+  'Optional keys for extra data layers and higher request limits. Flights, satellites, earthquakes, radio, bikeshare, public cameras and launches need no key.': 25,
   'Saving restarts the service.': 26,
   'NASA FIRMS Map Key': 27,
   'Free from NASA EOSDIS. Enables the active wildfires layer.': 28,
   'AISStream API Key': 29,
-  'Free from aisstream.io. Enables live vessel tracking.': 30,
+  'AISStream no longer issues new keys. Existing keys work until the service shuts down on 31 December 2026 (UTC).': 30,
   'TomTom API Key': 31,
   'Free tier available. Enables the live traffic-flow layer; see Voice & Spend Controls for the daily tile budget.': 32,
   'Launch Library 2 Token': 33,
